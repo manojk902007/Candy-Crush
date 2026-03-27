@@ -39,7 +39,9 @@ I created this project because I love puzzle games and wanted to learn how match
 2. Drag a candy and drop it onto an adjacent candy to swap
 3. Match **3 or more** of the same colour in a row or column to score
 4. Candies slide down and new ones appear automatically
-5. Keep matching to beat your high score!
+5. Earn **combo bonuses** by  chaining back-to-back matches
+6. Reach the level threshold to level up -> the higher the level, the harder it gets!
+7. Keep matching to beat your high score!
 
 if you enjoyed my project, please:
 - Star the repository, it really helps

@@ -1,14 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Candy Crush</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="candy.css">
-        <script src="candy.js"></script>
     </head>
     <body>
-        <h1>Score: <span id="score">0</span></h1>
-        <div id="board"></div>
+
+        <!-- Floating background particles -->
+        <div class="particles" id="particles"></div>
+
+        <div class="game-wrapper">
+
+            <!-- FIX: restored 🍬 emoji in title -->
+            <h1 class="game-title">🍬 Candy Crush</h1>
+
+            <!-- Top stats bar -->
+            <div class="stats-bar">
+                <!-- FIX: restored SCORE box — getElementById("score") needs this or game crashes -->
+                <div class="stat-box">
+                    <span class="stat-label">SCORE</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-box level-box">
+                    <span class="stat-label">LEVEL</span>
+                    <span class="stat-value" id="level">1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">BEST</span>
+                    <span class="stat-value" id="best-score">0</span>
+                </div>
+            </div>
+
+            <!-- Level progress bar -->
+            <div class="progress-wrap">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-label" id="progress-label">0 / 500 pts to next level</span>
+            </div>
+
+            <!-- Board -->
+            <div class="board-glow-wrap">
+                <div id="board"></div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="btn-row">
+                <button class="btn" id="btn-new"   onclick="resetGame()">🔄 New Game</button>
+                <button class="btn" id="btn-hint"  onclick="showHint()">💡 Hint</button>
+                <button class="btn" id="btn-sound" onclick="toggleSound()">🔊 Sound</button>
+            </div>
+
+            <!-- Combo indicator (hidden by default) -->
+            <div class="combo-badge" id="combo-badge"></div>
+
+            <!-- Level-up overlay -->
+            <div class="level-overlay" id="level-overlay">
+                <div class="level-overlay-inner">
+                    <!-- FIX: restored 🎉 emoji -->
+                    <div class="level-up-emoji">🎉</div>
+                    <div class="level-up-title">LEVEL UP!</div>
+                    <div class="level-up-sub" id="level-up-sub">You reached Level 2</div>
+                </div>
+            </div>
+
+        </div>
+
+        <script src="candy.js"></script>
     </body>
 </html>
